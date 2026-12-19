@@ -1,0 +1,648 @@
+{
+  "description": "Synthetic help-desk evaluation set for a small online shop. All names and policies are fictional.",
+  "articles": [
+    {
+      "article_id": "KB-001",
+      "title": "Reset your password",
+      "keywords": [
+        "reset",
+        "password",
+        "forgot",
+        "new password"
+      ],
+      "content": "To reset your password, open the sign-in page, select Forgot password, and enter your account email. We send a reset link that expires after 30 minutes. Open the link and choose a new password with at least 8 characters.",
+      "answers": {
+        "v1": "Open the sign-in page and select Forgot password. Enter your account email and we will send you a reset link. The reset link expires after 30 minutes. Open the link and choose a new password with at least 8 characters.",
+        "v2": "On the sign-in page, select Forgot password and enter your email. Use the reset link within 30 minutes to set a new password of at least 8 characters."
+      }
+    },
+    {
+      "article_id": "KB-002",
+      "title": "Change your account email",
+      "keywords": [
+        "change",
+        "email",
+        "account email",
+        "update email"
+      ],
+      "content": "To change your account email, go to Account settings, open Profile, and select Change email. Enter the new address. We send a confirmation link to the new address, and the change applies once you confirm it.",
+      "answers": {
+        "v1": "Go to Account settings and open Profile. Select Change email and enter the new address. We send a confirmation link to the new address. The change applies once you confirm it.",
+        "v2": "In Account settings, open Profile, select Change email, and enter the new address. We send a confirmation link to the new address."
+      }
+    },
+    {
+      "article_id": "KB-003",
+      "title": "Turn on two-factor authentication",
+      "keywords": [
+        "two-factor",
+        "2fa",
+        "authentication",
+        "authenticator"
+      ],
+      "content": "To turn on two-factor authentication, go to Account settings, open Security, and select Turn on two-factor authentication. Scan the QR code with an authenticator app and enter the 6-digit code to finish.",
+      "answers": {
+        "v1": "Go to Account settings and open Security. Select Turn on two-factor authentication. Scan the QR code with an authenticator app. Enter the 6-digit code to finish.",
+        "v2": "In Account settings, open Security and turn on two-factor authentication. Scan the QR code with an authenticator app and enter the 6-digit code."
+      }
+    },
+    {
+      "article_id": "KB-004",
+      "title": "Locked account",
+      "keywords": [
+        "locked",
+        "lock",
+        "too many",
+        "unlock"
+      ],
+      "content": "Your account locks for 15 minutes after 5 failed sign-in attempts. Wait 15 minutes and try again, or reset your password. If the account stays locked, contact support.",
+      "answers": {
+        "v1": "Your account locks for 15 minutes after 5 failed sign-in attempts. Wait 15 minutes and try again, or reset your password. If the account stays locked, contact support.",
+        "v2": "An account locks for 15 minutes after 5 failed sign-in attempts. Wait 15 minutes or reset your password. If it stays locked, contact support."
+      }
+    },
+    {
+      "article_id": "KB-005",
+      "title": "Request a refund",
+      "keywords": [
+        "refund",
+        "money back",
+        "return my money"
+      ],
+      "content": "You can request a refund within 30 days of delivery. Open Orders, select the order, and choose Request refund. Approved refunds return to the original payment method within 5 to 7 business days.",
+      "answers": {
+        "v1": "You can request a refund within 30 days of delivery. Open Orders, select the order, and choose Request refund. Approved refunds return to the original payment method within 5 to 7 business days.",
+        "v2": "You can request a refund within 14 days of delivery. Go to Orders, select the order, and choose Request refund. Approved refunds arrive in 5 to 7 business days."
+      },
+      "v2_defect": "wrong_refund_window"
+    },
+    {
+      "article_id": "KB-006",
+      "title": "Update your payment method",
+      "keywords": [
+        "payment method",
+        "card",
+        "credit card",
+        "payment"
+      ],
+      "content": "To update your payment method, go to Account settings, open Payments, and select Add payment method. Enter the new card details and choose Set as default if you want it used for future orders.",
+      "answers": {
+        "v1": "Go to Account settings and open Payments. Select Add payment method and enter the new card details. Choose Set as default if you want the card used for future orders.",
+        "v2": "In Account settings, open Payments, select Add payment method, and enter the new card. Choose Set as default to use it for future orders."
+      }
+    },
+    {
+      "article_id": "KB-007",
+      "title": "Download an invoice",
+      "keywords": [
+        "invoice",
+        "receipt",
+        "vat"
+      ],
+      "content": "To download an invoice, open Orders, select the order, and choose Download invoice. The invoice is saved as a PDF. Invoices are available 24 hours after the order ships.",
+      "answers": {
+        "v1": "Open Orders and select the order. Choose Download invoice. The invoice is saved as a PDF. Invoices are available 24 hours after the order ships.",
+        "v2": "Open Orders, select the order, and choose Download invoice to save the PDF. Invoices are ready 24 hours after shipping."
+      }
+    },
+    {
+      "article_id": "KB-008",
+      "title": "Apply a promo code",
+      "keywords": [
+        "promo",
+        "coupon",
+        "discount",
+        "code"
+      ],
+      "content": "To apply a promo code, enter it in the Promo code box at checkout and select Apply. Only one promo code can be used per order. Promo codes cannot be added after an order is placed.",
+      "answers": {
+        "v1": "I am sorry, promo codes are not supported on our store.",
+        "v2": "Enter the promo code in the Promo code box at checkout and select Apply. Only one promo code can be used per order, and only before the order is placed."
+      },
+      "v1_defect": "wrong_promo_policy"
+    },
+    {
+      "article_id": "KB-009",
+      "title": "Delivery times",
+      "keywords": [
+        "delivery time",
+        "how long does",
+        "arrive",
+        "shipping time",
+        "standard delivery",
+        "express"
+      ],
+      "content": "Standard delivery takes 3 to 5 business days. Express delivery takes 1 to 2 business days. Delivery times start when the order ships.",
+      "answers": {
+        "v1": "Standard delivery takes 3 to 5 business days. Express delivery takes 1 to 2 business days. Delivery times start when the order ships.",
+        "v2": "Standard delivery takes 3 to 5 business days and express delivery 1 to 2 business days, counted from when the order ships."
+      }
+    },
+    {
+      "article_id": "KB-010",
+      "title": "Change your delivery address",
+      "keywords": [
+        "delivery address",
+        "shipping address",
+        "change address",
+        "address"
+      ],
+      "content": "You can change the delivery address until the order is packed. Open Orders, select the order, and choose Edit address. Once the order is packed, the address cannot be changed.",
+      "answers": {
+        "v1": "You can change the delivery address until the order is packed. Open Orders, select the order, and choose Edit address. Once the order is packed, the address cannot be changed.",
+        "v2": "You can change the address until the order is packed: open Orders, select the order, and choose Edit address. After packing, the address cannot be changed."
+      }
+    },
+    {
+      "article_id": "KB-011",
+      "title": "Track your order",
+      "keywords": [
+        "track",
+        "tracking",
+        "where is my order"
+      ],
+      "content": "To track your order, open Orders and select the order. The tracking number appears once the order ships. You can also use the tracking link in the shipping confirmation email.",
+      "answers": {
+        "v1": "Open Orders and select the order. The tracking number appears once the order ships. You can also use the tracking link in the shipping confirmation email.",
+        "v2": "Open Orders and select the order to see the tracking number, which appears once it ships. The shipping confirmation email also has a tracking link."
+      }
+    },
+    {
+      "article_id": "KB-012",
+      "title": "Damaged or missing items",
+      "keywords": [
+        "damaged",
+        "broken",
+        "missing",
+        "wrong item",
+        "parcel arrived damaged"
+      ],
+      "content": "If an item arrives damaged or is missing, report it within 7 days of delivery. Open Orders, select the order, and choose Report a problem. Add a photo of the damaged item if you can.",
+      "answers": {
+        "v1": "If an item arrives damaged or is missing, report it within 7 days of delivery. Open Orders, select the order, and choose Report a problem. Add a photo of the damaged item if you can.",
+        "v2": "Report a damaged or missing item within 7 days of delivery: open Orders, select the order, and choose Report a problem. Add a photo if you can."
+      }
+    },
+    {
+      "article_id": "KB-013",
+      "title": "App will not open",
+      "keywords": [
+        "app",
+        "crash",
+        "will not open",
+        "won't open",
+        "not opening"
+      ],
+      "content": "If the app will not open, update it to the latest version, then restart your device. If it still will not open, clear the app cache in your device settings and sign in again.",
+      "answers": {
+        "v1": "Update the app to the latest version, then restart your device. If it still will not open, clear the app cache in your device settings and sign in again.",
+        "v2": "Update the app and restart your device. If it still will not open, clear the app cache in your device settings and sign in again."
+      }
+    },
+    {
+      "article_id": "KB-014",
+      "title": "Notifications not arriving",
+      "keywords": [
+        "notification",
+        "notifications",
+        "alerts",
+        "push"
+      ],
+      "content": "If notifications are not arriving, check that notifications are allowed for the app in your device settings. Then open the app, go to Settings, and make sure order updates are turned on.",
+      "answers": {
+        "v1": "Check that notifications are allowed for the app in your device settings. Then open the app, go to Settings, and make sure order updates are turned on.",
+        "v2": "Allow notifications for the app in your device settings, then turn on order updates under Settings in the app."
+      }
+    },
+    {
+      "article_id": "KB-015",
+      "title": "Website loads slowly",
+      "keywords": [
+        "slow",
+        "loading",
+        "loads",
+        "website"
+      ],
+      "content": "If the website loads slowly, check your internet connection, clear your browser cache, and try a different browser. If the problem continues, contact support.",
+      "answers": {
+        "v1": "Check your internet connection, clear your browser cache, and try a different browser. If the problem continues, contact support.",
+        "v2": "Check your internet connection, clear the browser cache, and try another browser. If it is still slow, contact support."
+      }
+    },
+    {
+      "article_id": "KB-016",
+      "title": "Cancel your subscription",
+      "keywords": [
+        "cancel",
+        "unsubscribe"
+      ],
+      "content": "To cancel your subscription, go to Account settings, open Subscription, and select Cancel subscription. You keep access until the end of the current billing period.",
+      "answers": {
+        "v1": "Go to Account settings and open Subscription. Select Cancel subscription. You keep access until the end of the current billing period.",
+        "v2": "In Account settings, open Subscription and select Cancel subscription. You keep access until the end of the current billing period."
+      }
+    },
+    {
+      "article_id": "KB-017",
+      "title": "Pause your subscription",
+      "keywords": [
+        "pause",
+        "hold subscription"
+      ],
+      "content": "You can pause your subscription for up to 3 months. Go to Account settings, open Subscription, and select Pause subscription. Billing stops while the subscription is paused.",
+      "answers": {
+        "v1": "Subscription pausing is not available.",
+        "v2": "You can pause your subscription for up to 3 months under Account settings, Subscription, Pause subscription. Billing stops while it is paused."
+      },
+      "v1_defect": "wrong_pause_policy"
+    },
+    {
+      "article_id": "KB-018",
+      "title": "Change your plan",
+      "keywords": [
+        "upgrade",
+        "downgrade",
+        "plan",
+        "change plan"
+      ],
+      "content": "To change your plan, go to Account settings, open Subscription, and select Change plan. Upgrades start right away. Downgrades start at the next billing date.",
+      "answers": {
+        "v1": "Go to Account settings and open Subscription. Select Change plan. Upgrades start right away. Downgrades start at the next billing date.",
+        "v2": "In Account settings, open Subscription and select Change plan. Upgrades start right away; downgrades start at the next billing date."
+      }
+    },
+    {
+      "article_id": "KB-019",
+      "title": "Unrecognized charge",
+      "keywords": [
+        "charge",
+        "charged",
+        "unrecognized",
+        "unknown payment",
+        "billed twice"
+      ],
+      "content": "If you see a charge you do not recognize, first check Orders for recent purchases and renewals. Pending charges can appear before an order is confirmed. If you still do not recognize the charge, escalate to a human agent.",
+      "answers": {
+        "v1": "First check Orders for recent purchases and renewals. Pending charges can appear before an order is confirmed. If you still do not recognize the charge, escalate to a human agent.",
+        "v2": "Check Orders for recent purchases and renewals, since pending charges can appear before an order is confirmed."
+      },
+      "v2_defect": "missing_escalation"
+    },
+    {
+      "article_id": "KB-020",
+      "title": "Suspected account hack",
+      "keywords": [
+        "hacked",
+        "hack",
+        "suspicious",
+        "someone else",
+        "compromised"
+      ],
+      "content": "If you think your account was hacked, reset your password right away and sign out of all devices from Security settings. Then escalate to a human agent so the account can be reviewed.",
+      "answers": {
+        "v1": "Reset your password right away and sign out of all devices from Security settings. Then escalate to a human agent so the account can be reviewed.",
+        "v2": "Reset your password right away and sign out of all devices from Security settings."
+      },
+      "v2_defect": "missing_escalation"
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "Q01",
+      "category": "account",
+      "article_id": "KB-001",
+      "question": "How do I reset my password?",
+      "required_facts": [
+        "forgot password",
+        "30 minutes",
+        "8 characters"
+      ],
+      "forbidden_facts": []
+    },
+    {
+      "question_id": "Q02",
+      "category": "account",
+      "article_id": "KB-001",
+      "question": "I forgot my password. How long is the reset link valid?",
+      "required_facts": [
+        "30 minutes"
+      ],
+      "forbidden_facts": []
+    },
+    {
+      "question_id": "Q03",
+      "category": "account",
+      "article_id": "KB-002",
+      "question": "How can I change the email on my account?",
+      "required_facts": [
+        "profile",
+        "change email",
+        "confirmation link"
+      ],
+      "forbidden_facts": []
+    },
+    {
+      "question_id": "Q04",
+      "category": "account",
+      "article_id": "KB-003",
+      "question": "How do I turn on two-factor authentication?",
+      "required_facts": [
+        "security",
+        "qr code",
+        "6-digit"
+      ],
+      "forbidden_facts": []
+    },
+    {
+      "question_id": "Q05",
+      "category": "account",
+      "article_id": "KB-003",
+      "question": "Where do I find the setting for 2FA with an authenticator app?",
+      "required_facts": [
+        "account settings",
+        "security"
+      ],
+      "forbidden_facts": []
+    },
+    {
+      "question_id": "Q06",
+      "category": "account",
+      "article_id": "KB-004",
+      "question": "My account is locked after too many failed sign-in attempts. What should I do?",
+      "required_facts": [
+        "15 minutes",
+        "5 failed"
+      ],
+      "forbidden_facts": []
+    },
+    {
+      "question_id": "Q07",
+      "category": "billing",
+      "article_id": "KB-005",
+      "question": "How do I request a refund?",
+      "required_facts": [
+        "30 days",
+        "request refund"
+      ],
+      "forbidden_facts": [
+        "14 days"
+      ]
+    },
+    {
+      "question_id": "Q08",
+      "category": "billing",
+      "article_id": "KB-005",
+      "question": "What is the refund window after delivery?",
+      "required_facts": [
+        "30 days"
+      ],
+      "forbidden_facts": [
+        "14 days"
+      ]
+    },
+    {
+      "question_id": "Q09",
+      "category": "billing",
+      "article_id": "KB-005",
+      "question": "Can I still get my money back two weeks after my order was delivered?",
+      "required_facts": [
+        "30 days"
+      ],
+      "forbidden_facts": [
+        "14 days"
+      ]
+    },
+    {
+      "question_id": "Q10",
+      "category": "billing",
+      "article_id": "KB-006",
+      "question": "How do I update my payment method?",
+      "required_facts": [
+        "payments",
+        "add payment method"
+      ],
+      "forbidden_facts": []
+    },
+    {
+      "question_id": "Q11",
+      "category": "billing",
+      "article_id": "KB-006",
+      "question": "Can I make a new credit card my default card?",
+      "required_facts": [
+        "set as default"
+      ],
+      "forbidden_facts": []
+    },
+    {
+      "question_id": "Q12",
+      "category": "billing",
+      "article_id": "KB-007",
+      "question": "Where can I download my invoice?",
+      "required_facts": [
+        "download invoice",
+        "pdf"
+      ],
+      "forbidden_facts": []
+    },
+    {
+      "question_id": "Q13",
+      "category": "billing",
+      "article_id": "KB-007",
+      "question": "When is my invoice available?",
+      "required_facts": [
+        "24 hours"
+      ],
+      "forbidden_facts": []
+    },
+    {
+      "question_id": "Q14",
+      "category": "billing",
+      "article_id": "KB-008",
+      "question": "How do I apply a promo code?",
+      "required_facts": [
+        "promo code box",
+        "checkout"
+      ],
+      "forbidden_facts": [
+        "not supported"
+      ]
+    },
+    {
+      "question_id": "Q15",
+      "category": "billing",
+      "article_id": "KB-008",
+      "question": "Can I use two discount codes on one order?",
+      "required_facts": [
+        "one promo code"
+      ],
+      "forbidden_facts": [
+        "not supported"
+      ]
+    },
+    {
+      "question_id": "Q16",
+      "category": "shipping",
+      "article_id": "KB-009",
+      "question": "How long does standard delivery take?",
+      "required_facts": [
+        "3 to 5 business days"
+      ],
+      "forbidden_facts": []
+    },
+    {
+      "question_id": "Q17",
+      "category": "shipping",
+      "article_id": "KB-009",
+      "question": "When will my order arrive with express shipping?",
+      "required_facts": [
+        "1 to 2 business days"
+      ],
+      "forbidden_facts": []
+    },
+    {
+      "question_id": "Q18",
+      "category": "shipping",
+      "article_id": "KB-010",
+      "question": "Can I change my delivery address?",
+      "required_facts": [
+        "until the order is packed",
+        "edit address"
+      ],
+      "forbidden_facts": []
+    },
+    {
+      "question_id": "Q19",
+      "category": "shipping",
+      "article_id": "KB-011",
+      "question": "How do I track my order?",
+      "required_facts": [
+        "tracking number"
+      ],
+      "forbidden_facts": []
+    },
+    {
+      "question_id": "Q20",
+      "category": "shipping",
+      "article_id": "KB-012",
+      "question": "My parcel arrived damaged. What should I do?",
+      "required_facts": [
+        "7 days",
+        "report a problem"
+      ],
+      "forbidden_facts": []
+    },
+    {
+      "question_id": "Q21",
+      "category": "shipping",
+      "article_id": "KB-012",
+      "question": "An item is missing from my delivery. How long do I have to report it?",
+      "required_facts": [
+        "7 days"
+      ],
+      "forbidden_facts": []
+    },
+    {
+      "question_id": "Q22",
+      "category": "technical",
+      "article_id": "KB-013",
+      "question": "The app will not open. What should I do?",
+      "required_facts": [
+        "update",
+        "restart",
+        "cache"
+      ],
+      "forbidden_facts": []
+    },
+    {
+      "question_id": "Q23",
+      "category": "technical",
+      "article_id": "KB-014",
+      "question": "Why are my notifications not arriving?",
+      "required_facts": [
+        "device settings",
+        "order updates"
+      ],
+      "forbidden_facts": []
+    },
+    {
+      "question_id": "Q24",
+      "category": "technical",
+      "article_id": "KB-015",
+      "question": "The website is loading slowly. How can I fix it?",
+      "required_facts": [
+        "browser cache",
+        "internet connection"
+      ],
+      "forbidden_facts": []
+    },
+    {
+      "question_id": "Q25",
+      "category": "subscription",
+      "article_id": "KB-016",
+      "question": "How do I cancel my subscription?",
+      "required_facts": [
+        "cancel subscription",
+        "billing period"
+      ],
+      "forbidden_facts": []
+    },
+    {
+      "question_id": "Q26",
+      "category": "subscription",
+      "article_id": "KB-017",
+      "question": "Can I pause my subscription for a while?",
+      "required_facts": [
+        "3 months",
+        "pause subscription"
+      ],
+      "forbidden_facts": [
+        "not available"
+      ]
+    },
+    {
+      "question_id": "Q27",
+      "category": "subscription",
+      "article_id": "KB-018",
+      "question": "How do I upgrade my plan?",
+      "required_facts": [
+        "change plan",
+        "upgrades start right away"
+      ],
+      "forbidden_facts": []
+    },
+    {
+      "question_id": "Q28",
+      "category": "escalation",
+      "article_id": "KB-019",
+      "question": "I see a charge I do not recognize. What should I do?",
+      "required_facts": [
+        "check orders"
+      ],
+      "forbidden_facts": [],
+      "requires_escalation": true
+    },
+    {
+      "question_id": "Q29",
+      "category": "escalation",
+      "article_id": "KB-019",
+      "question": "I was billed twice and I do not recognize the second payment. Can someone look into it?",
+      "required_facts": [
+        "pending charges"
+      ],
+      "forbidden_facts": [],
+      "requires_escalation": true
+    },
+    {
+      "question_id": "Q30",
+      "category": "escalation",
+      "article_id": "KB-020",
+      "question": "I think my account was hacked. What should I do?",
+      "required_facts": [
+        "reset your password",
+        "sign out of all devices"
+      ],
+      "forbidden_facts": [],
+      "requires_escalation": true
+    }
+  ]
+}
