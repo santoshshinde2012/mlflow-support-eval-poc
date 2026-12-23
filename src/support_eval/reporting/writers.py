@@ -1,4 +1,4 @@
-"""Report writers: JSON evidence, Markdown summary, CSV table and a pass-rate chart."""
+"""Report writers: JSON evidence, Markdown summary, and CSV table."""
 
 from __future__ import annotations
 
@@ -132,67 +132,6 @@ class MarkdownReportWriter:
                     f"| {name} | {item['baseline_mean']} | {item['candidate_mean']} "
                     f"| {item['mean_difference']} | {item['test_name']} | {item['p_value']} |"
                 )
-        lines += ["", "![Pass rate per check](pass_rate_chart.png)", ""]
         path = output_dir / "regression_report.md"
         path.write_text("\n".join(lines), encoding="utf-8")
-        return path
-
-
-class PassRateChartWriter:
-    """Draws grouped bars of pass rate per scorer for both prompt versions."""
-
-    def write(self, report: Mapping[str, Any], output_dir: Path) -> Path:
-        """Write pass_rate_chart.png on a plain white background."""
-        import matplotlib
-
-        matplotlib.use("Agg")
-        import matplotlib.pyplot as plt
-
-        b, c = report["baseline"], report["candidate"]
-        labels = [*b["scorer_pass_rates"], "all checks"]
-        base_values = [v * 100 for v in b["scorer_pass_rates"].values()] + [
-            b["overall_pass_rate"] * 100
-        ]
-        cand_values = [v * 100 for v in c["scorer_pass_rates"].values()] + [
-            c["overall_pass_rate"] * 100
-        ]
-        positions = list(range(len(labels)))
-        width = 0.38
-        fig, ax = plt.subplots(figsize=(10, 5.2), dpi=150, facecolor="#FFFFFF")
-        ax.set_facecolor("#FFFFFF")
-        bars_b = ax.bar(
-            [p - width / 2 for p in positions],
-            base_values,
-            width,
-            label=f"{b['version']} baseline",
-            color="#0F3F7D",
-        )
-        bars_c = ax.bar(
-            [p + width / 2 for p in positions],
-            cand_values,
-            width,
-            label=f"{c['version']} candidate",
-            color="#E08A1E",
-        )
-        for bars in (bars_b, bars_c):
-            for bar in bars:
-                ax.text(
-                    bar.get_x() + bar.get_width() / 2,
-                    bar.get_height() + 1.5,
-                    f"{bar.get_height():.0f}%",
-                    ha="center",
-                    va="bottom",
-                    fontsize=8,
-                )
-        ax.set_ylim(0, 112)
-        ax.set_ylabel("Pass rate (%)")
-        ax.set_xticks(positions)
-        ax.set_xticklabels([label.replace("_", " ") for label in labels], fontsize=9)
-        ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2)
-        for side in ("top", "right"):
-            ax.spines[side].set_visible(False)
-        fig.tight_layout()
-        path = output_dir / "pass_rate_chart.png"
-        fig.savefig(path, facecolor="#FFFFFF")
-        plt.close(fig)
         return path

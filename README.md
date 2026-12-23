@@ -3,7 +3,7 @@
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-support-FFDD00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/santoshshin)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![MLflow](https://img.shields.io/badge/MLflow-3.18.2-0194E2?logo=mlflow&logoColor=white)](https://mlflow.org/)
-[![Tests](https://img.shields.io/badge/tests-56%20passing-2EA44F)](#development)
+[![Tests](https://img.shields.io/badge/tests-58%20passing-2EA44F)](#development)
 
 **Catch prompt regressions that averages hide.** This proof of concept runs a small help-desk assistant twice, once with prompt `v1` and once with prompt `v2`, traces every answer in MLflow 3, scores each answer with five free code-based checks, and compares the two versions question by question. When even one answer gets worse, the quality gate fails the release, even if the overall score looks unchanged.
 
@@ -200,6 +200,8 @@ uv pip install --python .venv/bin/python -e . --group dev
 ### 2. Run the quality gate
 
 ```bash
+make all   # runs full 3-version lifecycle, 90-trace eval, CI gates & span checks
+# or run the v1 -> v2 regression gate only:
 make run
 ```
 
@@ -247,7 +249,6 @@ The tracing, scoring, comparison and gate code stay the same. Only the backend c
 | `output/regression_report.md` | Readable report: gate result, summary table, regressions, improvements, question-by-question table, MLflow paired comparison |
 | `output/regression_report.json` | Full evidence, including answers, rationales and trace ids |
 | `output/question_scores.csv` | One row per question and scorer for both versions, ready for analysis |
-| `output/pass_rate_chart.png` | Pass rate per check for `v1` and `v2` |
 | `mlflow.db` | Local SQLite tracking store with runs, traces, assessments and prompt versions |
 
 ## Budget and compute needs

@@ -18,7 +18,6 @@ from support_eval.reporting.writers import (
     CsvResultsWriter,
     JsonReportWriter,
     MarkdownReportWriter,
-    PassRateChartWriter,
 )
 
 
@@ -85,14 +84,12 @@ def test_writers_produce_all_report_files(report: dict[str, object], tmp_path: P
         JsonReportWriter(),
         MarkdownReportWriter(),
         CsvResultsWriter(),
-        PassRateChartWriter(),
     ]
     paths = [w.write(report, tmp_path) for w in writers]
     assert [p.name for p in paths] == [
         "regression_report.json",
         "regression_report.md",
         "question_scores.csv",
-        "pass_rate_chart.png",
     ]
     assert all(p.exists() and p.stat().st_size > 0 for p in paths)
     assert json.loads(paths[0].read_text())["gate"]["status"] == "FAIL"
@@ -102,7 +99,6 @@ def test_writers_produce_all_report_files(report: dict[str, object], tmp_path: P
     rows = list(csv.DictReader(paths[2].open()))
     assert len(rows) == 2
     assert rows[1]["change"] == "regressed"
-    assert paths[3].read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
 
 
 def test_console_summary_lists_gate_and_regressions(report: dict[str, object]) -> None:
