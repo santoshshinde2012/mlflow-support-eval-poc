@@ -266,6 +266,45 @@ make lint       # ruff check and ruff format --check
 make check      # lint and test
 ```
 
+## Three-Version Prompt Lifecycle, Budget & Trace Validation
+
+Beyond the core `v1` vs `v2` demo, `support_eval.experiments.lifecycle_gate` runs a complete **`v1` baseline -> `v2` regressed -> `v3` fixed** CI release cycle through live `mlflow.genai.evaluate()`, MLflow Prompt Registry, and MLflow Tracing.
+
+### Verified Lifecycle Gate Results (30 Questions × 3 Versions = 90 Live Traces)
+
+| Transition | Quality Gate | Budget Gate | Combined Exit Code | Regressions | Improvements | Mean Output Tokens | Total Output Tokens |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `v1` (baseline) | — | PASS | — | — | — | 73.42 | 2,276 |
+| `v1 -> v2` (regressed) | **FAIL** | PASS | **1** | **6** (`Q07–Q09`, `Q28–Q30`) | 63 | 33.81 | 1,048 |
+| `v1 -> v3` (fixed) | **PASS** | PASS | **0** | **0** | **60** | **38.39 (-47.7%)** | **1,190** |
+
+### Live MLflow 3 Trace-Span & Tool-Argument Validation
+
+| Check | Verified Count |
+| --- | --- |
+| Live traces inspected via `mlflow.search_traces()` | 90 / 90 |
+| Valid `AGENT` root spans (`support_assistant` with `prompt_version`) | 90 / 90 |
+| Valid `RETRIEVER` child spans (`policy_lookup` with non-empty `question`) | 90 / 90 |
+| Valid `LLM` child spans (`generate_response` with non-empty output) | 90 / 90 |
+| Missing or invalid span arguments | 0 |
+
+### Architectural Trade-Offs
+
+- **MLflow 3 vs LangSmith / Braintrust / Promptfoo:** MLflow 3 unifies prompt versioning, OpenTelemetry-aligned tracing, custom code scorers, and LLM-as-a-judge evaluation in an open-source, self-hostable store (SQLite locally or Postgres/Databricks in production). LangSmith shines for LangChain-native workflows, Braintrust offers a polished hosted experiment UI, and Promptfoo excels at lightweight YAML assertion suites.
+- **Per-question regression gating:** Notice `v1 -> v2` kept an identical aggregate `policy_accuracy` of `0.90` while silently regressing 6 individual questions — proving why CI gates must diff per-question outcomes rather than aggregate averages alone.
+
+### How to Run the Lifecycle Experiment
+
+```bash
+python -c "
+from pathlib import Path
+from support_eval.experiments.lifecycle_gate import PromptLifecycleExperiment
+report = PromptLifecycleExperiment(Path('.artifacts/lifecycle_run'), Path('output/lifecycle')).run(Path('output/lifecycle_report.json'))
+print(report.to_json())
+"
+pytest -q
+```
+
 ## Support
 
 If this project helps you, you can support the work on [Buy Me a Coffee](https://buymeacoffee.com/santoshshin) or through [GitHub Sponsors](https://github.com/sponsors/santoshshinde2012).
