@@ -22,7 +22,6 @@ from support_eval.reporting.writers import (
     CsvResultsWriter,
     JsonReportWriter,
     MarkdownReportWriter,
-    PassRateChartWriter,
 )
 from support_eval.tracking.mlflow_tracker import (
     MlflowEvaluationComparator,
@@ -67,7 +66,6 @@ def build_pipeline(config: RunConfig) -> QualityCheckPipeline:
             JsonReportWriter(),
             MarkdownReportWriter(),
             CsvResultsWriter(),
-            PassRateChartWriter(),
         ],
         scorer_names=scorer_factory.names(),
     )

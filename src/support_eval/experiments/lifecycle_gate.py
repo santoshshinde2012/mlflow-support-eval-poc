@@ -35,7 +35,7 @@ from support_eval.assistant.prompts import (
 )
 from support_eval.config import RunConfig
 from support_eval.data.loader import JsonDatasetLoader
-from support_eval.domain.models import HelpArticle, SupportQuestion
+from support_eval.domain.models import HelpArticle
 from support_eval.evaluation.mlflow_scorers import MlflowScorerFactory
 from support_eval.evaluation.runner import MlflowGenAIEvaluator
 from support_eval.evaluation.scorers import default_scorers
@@ -141,7 +141,7 @@ class LifecycleResponseGenerator:
             body = article.answers[CANDIDATE_VERSION]
             return f"{body} {CITATION_PREFIX} {article.article_id}."
         if prompt_version == FIXED_VERSION:
-            # v3 keeps v1's exact policy & escalation fidelity while removing filler and adding citation
+            # v3 preserves v1 policy & escalation fidelity, removes filler, and adds citation
             body = article.answers[BASELINE_VERSION]
             return f"{body} {CITATION_PREFIX} {article.article_id}."
         raise ValueError(f"Unsupported prompt version: {prompt_version}")
@@ -236,7 +236,9 @@ class TraceSpanValidator:
                     else:
                         invalid_args += 1
                 elif name == "policy_lookup":
-                    has_q = isinstance(inputs, Mapping) and bool(str(inputs.get("question", "")).strip())
+                    has_q = isinstance(inputs, Mapping) and bool(
+                        str(inputs.get("question", "")).strip()
+                    )
                     if has_q and outputs is not None:
                         has_ret = True
                     else:
@@ -350,8 +352,12 @@ class PromptLifecycleExperiment:
         v1_v2_raw = comparator.compare(evaluations["v1"], evaluations["v2"], scorer_names)
         v1_v3_raw = comparator.compare(evaluations["v1"], evaluations["v3"], scorer_names)
 
-        v1_to_v2 = self._to_outcome("v1", "v2", v1_v2_raw, evaluations["v2"], budgets["v2"], scorer_names)
-        v1_to_v3 = self._to_outcome("v1", "v3", v1_v3_raw, evaluations["v3"], budgets["v3"], scorer_names)
+        v1_to_v2 = self._to_outcome(
+            "v1", "v2", v1_v2_raw, evaluations["v2"], budgets["v2"], scorer_names
+        )
+        v1_to_v3 = self._to_outcome(
+            "v1", "v3", v1_v3_raw, evaluations["v3"], budgets["v3"], scorer_names
+        )
 
         trace_summary = TraceSpanValidator().validate(
             experiment_id=experiment_id,

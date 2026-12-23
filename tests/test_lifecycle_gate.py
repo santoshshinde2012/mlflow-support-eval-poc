@@ -28,7 +28,7 @@ def test_three_version_lifecycle_blocks_v2_and_approves_v3(tmp_path: Path) -> No
     assert report.v1_to_v2.combined_exit_code == 1
     assert report.v1_to_v2.regression_count > 0
 
-    # v3 fixes all regressions, improves conciseness & citation, and passes budget + quality gate (Exit 0 / PASS)
+    # v3 fixes regressions, improves conciseness & citation, and passes all gates (Exit 0)
     assert report.v1_to_v3.quality_gate_status == "PASS"
     assert report.v1_to_v3.budget_gate_passed is True
     assert report.v1_to_v3.combined_exit_code == 0
@@ -42,3 +42,22 @@ def test_three_version_lifecycle_blocks_v2_and_approves_v3(tmp_path: Path) -> No
     assert report.trace_validation.all_traces_valid is True
     assert report.trace_validation.total_traces_checked >= 30
     assert report.trace_validation.missing_or_invalid_args == 0
+
+
+def test_end_to_end_orchestrator_verifies_full_lifecycle(tmp_path: Path) -> None:
+    from support_eval.e2e import SupportEvalEndToEndOrchestrator
+
+    summary_out = tmp_path / "output" / "e2e_summary.json"
+    summary = SupportEvalEndToEndOrchestrator(
+        work_dir=tmp_path,
+        output_dir=tmp_path / "output",
+    ).run(summary_out=summary_out)
+
+    assert summary.all_passed is True
+    assert summary.v1_to_v2_exit_code == 1
+    assert summary.v1_to_v3_exit_code == 0
+    assert summary.v1_to_v3_regressions == 0
+    assert summary.total_traces_logged >= 90
+    assert summary.traces_passing_span_validation == summary.total_traces_logged
+    assert summary.token_reduction_pct > 0
+    assert summary_out.exists()

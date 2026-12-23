@@ -90,7 +90,6 @@ def test_report_files_written(e2e: tuple[PipelineResult, Path, Path]) -> None:
         "regression_report.json",
         "regression_report.md",
         "question_scores.csv",
-        "pass_rate_chart.png",
     ):
         assert (output / name).exists()
     saved = json.loads((output / "regression_report.json").read_text())
