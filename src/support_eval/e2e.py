@@ -41,9 +41,9 @@ class SupportEvalEndToEndSummary:
             f"MLflow Support Assistant Eval — End-to-End Summary [{status}]",
             "================================================================",
             f"  Prompt versions      : {', '.join(self.versions_evaluated)}",
-            f"  CI gate v1 -> v2     : Exit {self.v1_to_v2_exit_code} "
+            f"  Local gate v1 -> v2  : Exit {self.v1_to_v2_exit_code} "
             f"(caught {self.v1_to_v2_regressions} regressions — expected fail)",
-            f"  CI gate v1 -> v3     : Exit {self.v1_to_v3_exit_code} "
+            f"  Local gate v1 -> v3  : Exit {self.v1_to_v3_exit_code} "
             f"({self.v1_to_v3_regressions} regressions, "
             f"{self.v1_to_v3_improvements} improvements — expected pass)",
             f"  Token budget v1 -> v3: {self.v1_mean_output_tokens:.2f} -> "
@@ -61,7 +61,7 @@ class SupportEvalEndToEndSummary:
 
 
 class SupportEvalEndToEndOrchestrator:
-    """Runs 3-version prompt registration, 90-trace evaluation, CI gate, and span checks."""
+    """Runs 3-version prompt registration, 90-trace evaluation, quality gate, and span checks."""
 
     def __init__(
         self,

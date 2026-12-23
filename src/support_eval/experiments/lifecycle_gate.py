@@ -59,7 +59,7 @@ V3_PROMPT_TEMPLATE = (
 
 @dataclass(frozen=True)
 class BudgetGatePolicy:
-    """Latency and output-token budget thresholds for CI release gating."""
+    """Latency and output-token budget thresholds for local pre-merge release gating."""
 
     max_p95_latency_ms: float = 2000.0
     max_mean_output_tokens: float = 85.0
