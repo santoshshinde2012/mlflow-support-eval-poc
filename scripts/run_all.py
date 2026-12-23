@@ -11,7 +11,7 @@ from support_eval.e2e import SupportEvalEndToEndOrchestrator
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Run full 3-version MLflow prompt lifecycle, CI gates, and trace validation."
+        description="Run 3-version MLflow prompt lifecycle, quality gates, and trace validation."
     )
     parser.add_argument("--work-dir", type=Path, default=Path("."))
     parser.add_argument("--output-dir", type=Path, default=Path("output"))
