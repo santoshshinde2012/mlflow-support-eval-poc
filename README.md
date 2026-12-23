@@ -69,25 +69,31 @@ flowchart LR
 
 ## Live MLflow UI snapshots
 
-All images below are real screenshots of the local MLflow 3.18.2 UI after a verified run. Timestamps and the local user name are covered.
+The first three images are real screenshots of the local MLflow 3.18.2 UI after a verified three-version run in the experiment **support-assistant-lifecycle-v1-v2-v3**. The fourth is the live terminal output of the local pre-merge gate. Creation times are not shown in the UI captures.
 
-### Evaluation runs: `v1`, `v2` and the paired comparison
+### Evaluation runs: `prompt-v1`, `prompt-v2` and `prompt-v3`
 
-![MLflow Evaluation runs page showing the prompt-v1, prompt-v2 and prompt-comparison runs](docs/images/01-mlflow-runs-comparison.png)
+![MLflow Evaluation runs page listing the prompt-v1, prompt-v2 and prompt-v3 runs with their scorer means](docs/images/01-mlflow-runs-comparison.png)
 
-The **Evaluation runs** page lists the three runs: `prompt-v1`, `prompt-v2` and `prompt-comparison`. The comparison run records 6 regressions and a gate result of 0 (failed). The `prompt-v2` run shows policy accuracy 0.9, no prohibited promises 1, and conciseness 1.
+The **Evaluation runs** page lists the three runs: `prompt-v3`, `prompt-v2` and `prompt-v1`. All three show `no_prohibited_promise` 1. `conciseness` is 1 for `prompt-v3` and `prompt-v2` but 0 for `prompt-v1`, and `escalation_present` is 1 for `prompt-v3` and `prompt-v1` but 0.9 for `prompt-v2`, which is the regression the gate catches.
 
 ### Trace detail: one answer, its spans and its checks
 
-![MLflow trace detail for question Q07 with the span tree and scorer assessments](docs/images/02-mlflow-traces-detail.png)
+![MLflow trace detail for the refund window question answered with prompt v3, showing the span tree and five passing feedback assessments](docs/images/02-mlflow-traces-detail.png)
 
-One trace for question **Q07** ("How do I request a refund?") with prompt `v2`. The span tree shows `support_assistant` calling `policy_lookup` and `generate_response`. In the **Assessments** panel, four checks pass, but `policy_accuracy` is **False** because the answer says 14 days, and the expectation `forbidden_facts` lists `["14 days"]`.
+One trace for the question "What is the refund window after delivery?" answered with prompt `v3`. The span tree shows `support_assistant` calling `policy_lookup` and `generate_response`. The answer gives the correct 30-day refund window, cites `KB-005`, and records `prompt_version` `v3`. In the **Assessments** panel, **Feedback (5)** shows `conciseness`, `cites_help_article`, `no_prohibited_promise`, `escalation_present` and `policy_accuracy` all **True**, and the expectation `article_id` is `KB-005`.
 
-### Prompt Registry: both prompt versions side by side
+### Prompt Registry: all three prompt versions
 
-![MLflow Prompt Registry showing support-assistant-prompt version 2](docs/images/03-mlflow-prompt-registry.png)
+![MLflow Prompt Registry showing support-assistant-prompt Version 1, Version 2 and Version 3, viewing version 3](docs/images/03-mlflow-prompt-registry.png)
 
-The Prompt Registry keeps `support-assistant-prompt` with **Version 1** and **Version 2**. Version 2 is tagged `assistant_version: v2` and holds the concise template with the `{{article_id}}`, `{{article}}` and `{{question}}` placeholders.
+The Prompt Registry keeps `support-assistant-prompt` with **Version 1**, **Version 2** and **Version 3**. The page is viewing version 3, which is tagged `assistant_version: v3` with the commit message "Support assistant prompt v3", and holds the policy-strict template with the `{{article_id}}`, `{{article}}` and `{{question}}` placeholders.
+
+### Local pre-merge gate: `v1 -> v2` fails, `v1 -> v3` passes
+
+![Local terminal output of the pre-merge release gate showing v1 to v2 failing with exit 1 and v1 to v3 passing with exit 0, plus p95 latency and output token budgets](docs/images/04-local-premerge-gate-v1-v2-v3.png)
+
+Live local `python scripts/run_all.py --local-premerge-gate` output across the 3 prompt versions and **90/90** valid `AGENT` / `RETRIEVER` / `LLM` traces. `v1 -> v2` records **6 regressions** (`Q07–Q09`, `Q28–Q30`) and exits with **FAIL (Exit 1)**: its p95 latency is **2,175.6 ms**, above the **2,000 ms** budget, so the budget gate also shows **FAIL**. `v1 -> v3` records **0** regressions and **60** improvements and exits with **PASS (Exit 0)**, with p95 latency **1,199.2 ms** and mean output tokens cut from **73.42** to **38.39** (**-47.7%**).
 
 ---
 
@@ -288,7 +294,7 @@ Beyond the core `v1` vs `v2` demo, `support_eval.experiments.lifecycle_gate` run
 | Transition | Quality Gate | Budget Gate | Combined Exit Code | Regressions | Improvements | Mean Output Tokens | Total Output Tokens |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | `v1` (baseline) | — | PASS | — | — | — | 73.42 | 2,276 |
-| `v1 -> v2` (regressed) | **FAIL** | PASS | **1** | **6** (`Q07–Q09`, `Q28–Q30`) | 63 | 33.81 | 1,048 |
+| `v1 -> v2` (regressed) | **FAIL** | **FAIL** (`p95 2,175.6 ms`) | **1** | **6** (`Q07–Q09`, `Q28–Q30`) | 63 | 33.81 | 1,048 |
 | `v1 -> v3` (fixed) | **PASS** | PASS | **0** | **0** | **60** | **38.39 (-47.7%)** | **1,190** |
 
 ### Live MLflow 3 Trace-Span & Tool-Argument Validation
@@ -355,10 +361,11 @@ src/support_eval/
 ├── uv.lock                          Locked dependency versions
 ├── scripts/
 │   └── run_all.py                   Single-command end-to-end runner
-├── docs/images/                     Three real MLflow UI screenshots
+├── docs/images/                     Three real MLflow UI screenshots and the local pre-merge gate snapshot
 │   ├── 01-mlflow-runs-comparison.png
 │   ├── 02-mlflow-traces-detail.png
-│   └── 03-mlflow-prompt-registry.png
+│   ├── 03-mlflow-prompt-registry.png
+│   └── 04-local-premerge-gate-v1-v2-v3.png
 ├── src/support_eval/
 │   ├── __main__.py                  python -m support_eval entry point
 │   ├── cli.py                       Command-line entry point
