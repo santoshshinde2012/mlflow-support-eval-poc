@@ -1,5 +1,6 @@
 PYTHON ?= .venv/bin/python
 export MLFLOW_DISABLE_AGENT_HINT = 1
+export MLFLOW_GENAI_EVAL_MAX_WORKERS ?= 2
 
 .PHONY: setup run benchmark ui test lint format check all clean
 

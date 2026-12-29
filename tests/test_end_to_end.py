@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 import json
 import os
 from pathlib import Path
@@ -73,6 +74,30 @@ def test_traces_prompts_and_runs_are_stored_in_sqlite(
     assert {"AGENT", "RETRIEVER", "LLM"} <= span_types
     runs = mlflow.search_runs(experiment_ids=[experiment.experiment_id])
     assert set(runs["tags.mlflow.runName"]) == {"prompt-v1", "prompt-v2", "prompt-comparison"}
+
+
+def test_q07_lookup_already_contains_scripted_v2_deadline(e2e):
+    _, work, _ = e2e
+    mlflow.set_tracking_uri(f"sqlite:///{(work / 'mlflow.db').resolve()}")
+    experiment = mlflow.get_experiment_by_name("support-assistant-quality-check")
+    traces = mlflow.search_traces(locations=[experiment.experiment_id], return_type="list")
+    matches = []
+    for trace in traces:
+        spans = {s.name: s for s in trace.data.spans}
+        if (
+            spans["support_assistant"].attributes["prompt_version"] == "v2"
+            and spans["policy_lookup"].inputs["question"] == "How do I request a refund?"
+        ):
+            matches.append(spans)
+    (refund,) = matches
+    article = refund["policy_lookup"].outputs
+    assert article["article_id"] == "KB-005"
+    assert "30 days" in article["content"]
+    answers = article["answers"]
+    if isinstance(answers, str):
+        answers = ast.literal_eval(answers)
+    assert "14 days" in answers["v2"]
+    assert refund["generate_response"].outputs.startswith(answers["v2"])
 
 
 def test_mlflow_paired_comparison_pairs_all_rows(

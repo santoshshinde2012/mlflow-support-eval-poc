@@ -12,10 +12,10 @@ from __future__ import annotations
 import json
 import math
 import statistics
-import time
 from collections.abc import Mapping, Sequence
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from time import perf_counter
 from typing import Any
 
 import mlflow
@@ -162,9 +162,9 @@ class BudgetMeasuringPredictWrapper:
         self.output_tokens: list[int] = []
 
     def __call__(self, question: str) -> dict[str, str]:
-        t0 = time.perf_counter()
+        t0 = perf_counter()
         result = self._traced(question)
-        elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        elapsed_ms = (perf_counter() - t0) * 1000.0
         self.latencies_ms.append(elapsed_ms)
         self.output_tokens.append(_estimate_tokens(str(result.get("answer", ""))))
         return result
@@ -204,18 +204,28 @@ class BudgetMeasuringPredictWrapper:
 class TraceSpanValidator:
     """Validates real MLflow 3 trace spans and child tool arguments in the tracking store."""
 
-    def validate(self, experiment_id: str, expected_min_traces: int) -> TraceValidationSummary:
-        traces = mlflow.search_traces(
-            experiment_ids=[experiment_id],
-            max_results=500,
-            return_type="list",
-        )
+    def validate(
+        self, experiment_id: str, run_ids: Mapping[str, str], questions_per_run: int
+    ) -> TraceValidationSummary:
+        """Check exactly one batch per version, excluding previous evaluations."""
+        mlflow.flush_trace_async_logging()
+        traces = []
+        complete = questions_per_run > 0 and len(set(run_ids.values())) == len(run_ids) == 3
+        for version, run_id in run_ids.items():
+            batch = mlflow.search_traces(
+                locations=[experiment_id],
+                run_id=run_id,
+                max_results=questions_per_run + 1,
+                return_type="list",
+            )
+            complete = complete and len(batch) == questions_per_run
+            traces.extend((version, trace) for trace in batch)
         valid_roots = 0
         valid_retrievers = 0
         valid_llms = 0
         invalid_args = 0
 
-        for trace in traces:
+        for expected_version, trace in traces:
             spans = getattr(trace.data, "spans", []) or []
             root_version: str | None = None
             has_root = False
@@ -230,7 +240,7 @@ class TraceSpanValidator:
 
                 if name == "support_assistant":
                     pv = attrs.get("prompt_version")
-                    if pv in (BASELINE_VERSION, CANDIDATE_VERSION, FIXED_VERSION):
+                    if pv == expected_version:
                         has_root = True
                         root_version = str(pv)
                     else:
@@ -243,7 +253,7 @@ class TraceSpanValidator:
                         has_ret = True
                     else:
                         invalid_args += 1
-                elif name in ("generate_response", "response_generation"):
+                elif name == "generate_response":
                     if inputs is not None and bool(str(outputs or "").strip()):
                         has_llm = True
                     else:
@@ -258,7 +268,7 @@ class TraceSpanValidator:
 
         total = len(traces)
         all_ok = (
-            total >= expected_min_traces
+            complete
             and valid_roots == total
             and valid_retrievers == total
             and valid_llms == total
@@ -361,7 +371,8 @@ class PromptLifecycleExperiment:
 
         trace_summary = TraceSpanValidator().validate(
             experiment_id=experiment_id,
-            expected_min_traces=len(questions) * 3,
+            run_ids={v: ev.run_id for v, ev in evaluations.items()},
+            questions_per_run=len(questions),
         )
 
         report = LifecycleExperimentReport(

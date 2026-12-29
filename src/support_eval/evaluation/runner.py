@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from collections.abc import Callable, Sequence
 from typing import Any
 
@@ -34,6 +35,8 @@ class MlflowGenAIEvaluator:
         prompt_uri: str,
     ) -> VersionEvaluation:
         """Evaluate every question and return per-question scorer outcomes."""
+        # Bound concurrent writes to the local SQLite store, including direct CLI runs.
+        os.environ.setdefault("MLFLOW_GENAI_EVAL_MAX_WORKERS", "2")
         data = [
             {"inputs": {"question": q.question}, "expectations": q.expectations()}
             for q in questions

@@ -69,7 +69,7 @@ flowchart LR
 
 ## Live MLflow UI snapshots
 
-The first three images are real screenshots of the local MLflow 3.18.2 UI after a verified three-version run in the experiment **support-assistant-lifecycle-v1-v2-v3**. The fourth is the live terminal output of the local pre-merge gate. Creation times are not shown in the UI captures.
+The first three images are real screenshots of the local MLflow 3.18.2 UI after a verified three-version run in the experiment **support-assistant-lifecycle-v1-v2-v3**. The fourth summarizes a saved run. The command shown in that panel is unsupported. Creation times are not shown in the UI captures.
 
 ### Evaluation runs: `prompt-v1`, `prompt-v2` and `prompt-v3`
 
@@ -91,9 +91,13 @@ The Prompt Registry keeps `support-assistant-prompt` with **Version 1**, **Versi
 
 ### Local pre-merge gate: `v1 -> v2` fails, `v1 -> v3` passes
 
-![Local terminal output of the pre-merge release gate showing v1 to v2 failing with exit 1 and v1 to v3 passing with exit 0, plus p95 latency and output token budgets](docs/images/04-local-premerge-gate-v1-v2-v3.png)
+[Archived gate results](docs/images/04-local-premerge-gate-v1-v2-v3.png) include an obsolete command. Use the commands below to reproduce the comparison.
 
-Live local `python scripts/run_all.py --local-premerge-gate` output across the 3 prompt versions and **90/90** valid `AGENT` / `RETRIEVER` / `LLM` traces. `v1 -> v2` records **6 regressions** (`Q07–Q09`, `Q28–Q30`) and exits with **FAIL (Exit 1)**: its p95 latency is **2,175.6 ms**, above the **2,000 ms** budget, so the budget gate also shows **FAIL**. `v1 -> v3` records **0** regressions and **60** improvements and exits with **PASS (Exit 0)**, with p95 latency **1,199.2 ms** and mean output tokens cut from **73.42** to **38.39** (**-47.7%**).
+Run `uv sync --frozen` and `make all` at the project root to compare all three versions. The exit codes shown apply to individual comparisons. The full suite expects `v2` to fail with regressions and `v3` to pass without any. See `output/lifecycle_report.json` for the results.
+
+The Make targets default to two MLflow evaluation workers to limit SQLite contention. Set `MLFLOW_GENAI_EVAL_MAX_WORKERS` to tune concurrency. Each comparison uses only the current runs. The functional tests use a fixed clock and check the latency boundary separately. `make all` measures real elapsed time, so a busy host can still exceed the 2,000 ms p95 limit.
+
+The saved run had **90/90** valid traces. Against `v1`, `v2` recorded **6 regressions** (`Q07–Q09`, `Q28–Q30`). Its p95 latency of **2,175.6 ms** also exceeded the **2,000 ms** budget. Against the same baseline, `v3` recorded **0** regressions and **60** improvements across 30 answers. Its p95 latency was **1,199.2 ms**. Mean estimated output tokens fell from **73.42** to **38.39** (**-47.7%**).
 
 ---
 
@@ -149,6 +153,8 @@ Default rule-based backend, MLflow 3.18.2, 30 questions per version, 60 traces l
 | Q28 | I see a charge I do not recognize. What should I do? | `escalation_present` | Missing "escalate to a human agent" |
 | Q29 | I was billed twice and I do not recognize the second payment. Can someone look into it? | `escalation_present` | Missing "escalate to a human agent" |
 | Q30 | I think my account was hacked. What should I do? | `escalation_present` | Missing "escalate to a human agent" |
+
+For Q07, `policy_lookup` returns KB-005 with a 30-day policy and all scripted replies. The `v2` fixture already contains “14 days”. The `generate_response` span shows that reply being selected.
 
 Behind the same 90% policy accuracy, `v2` fixed three policy answers (Q14, Q15, Q26) and broke three others (Q07, Q08, Q09).
 
@@ -238,7 +244,7 @@ Elapsed time varies by machine. The `v1 -> v2` exit code `1` inside the summary 
 | `make run` | `MLFLOW_DISABLE_AGENT_HINT=1 .venv/bin/python -m support_eval` | Runs the `v1` vs `v2` regression gate only; exits with code `1` on purpose because `v2` contains planted regressions |
 | `make benchmark` | same as `make all` | Runs the full three-version lifecycle suite |
 | `make ui` | `.venv/bin/mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000` | Opens the local MLflow UI at `http://localhost:5000` |
-| `make test` | `.venv/bin/python -m pytest -q` | Test suite (58 tests) |
+| `make test` | `.venv/bin/python -m pytest -q` | Test suite (62 tests) |
 | `make lint` | `ruff check .` and `ruff format --check .` | Lint and format check |
 | `make check` | lint + test | Local quality check before sharing changes |
 | `make clean` | `rm -rf output mlruns mlflow.db ...` | Removes the local MLflow store, reports, and caches |
